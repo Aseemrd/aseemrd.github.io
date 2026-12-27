@@ -15,8 +15,37 @@
         <div>
             <img width="50%" src="assets/bust2.jpeg" alt="Profile Picture">
         </div>
-        <p class="profile-link"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfx5os3Cwy0dNH8Gnea9pZmQEAhYclKCIDnJQuEnksKT3RPrw/viewform"
-                target="_blank" rel="noopener noreferrer" style="font-size: 15px; color: #555;">contact me</a></p>
+        <p class="contact-email">
+            <a class="internal-link" href="mailto:hello@aseemrd.com">hello@aseemrd.com</a>
+            <button type="button" hidden aria-label="Copy email address" title="Copy email address">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+                    <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"></path>
+                </svg>
+            </button>
+            <span role="status"></span>
+        </p>
+        <script>
+            (() => {
+                const row = document.querySelector('.contact-email');
+                const button = row.querySelector('button');
+                const status = row.querySelector('[role="status"]');
+                if (!navigator.clipboard?.writeText) return;
+                button.hidden = false;
+                let timer;
+                button.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(row.querySelector('a').textContent);
+                        status.textContent = 'Copied';
+                    } catch {
+                        status.textContent = 'Select the address to copy it manually.';
+                    }
+                    clearTimeout(timer);
+                    timer = setTimeout(() => { status.textContent = ''; }, 3500);
+                });
+            })();
+        </script>
         <p class="profile-link"><a href="https://www.linkedin.com/in/aseemrd/" target="_blank" rel="noopener noreferrer"
                 style="font-size: 15px; color: #555;">@linkedin</a></p>
         <p class="profile-link"><a href="https://x.com/aseemrd" target="_blank" rel="noopener noreferrer"

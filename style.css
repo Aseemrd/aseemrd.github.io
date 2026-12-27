@@ -171,3 +171,33 @@ ul li .essay-date::before {
     grid-template-columns: 1fr;
   }
 }
+
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 1px;
+  font-size: 15px;
+  color: #555;
+}
+.contact-email a {
+  color: inherit;
+}
+.contact-email button {
+  background: transparent;
+  color: #666;
+  border: 0;
+  border-radius: 4px;
+  padding: 6px;
+  line-height: 0;
+  cursor: pointer;
+}
+.contact-email button:hover,
+.contact-email button:focus-visible {
+  color: #111;
+  background: #fff4dd;
+}
+.contact-email [role="status"] {
+  font-size: 13px;
+}
